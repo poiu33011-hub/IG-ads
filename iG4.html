@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搶佔先機！解鎖 Instagram 直播與 Live 廣告新勢力 | 玩藝國際</title>
+    <style>
+        /* 基本樣式 reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 設定字體與整體背景顏色 (IG 招牌輕盈灰) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- IG 色調與元件 --- */
+        :root {
+            --ig-purple: #833ab4;
+            --ig-magenta: #c13584;
+            --ig-red-pink: #fd1d1d;
+            --ig-orange: #f56040;
+            --ig-yellow: #ffdc80;
+            --ig-gradient: linear-gradient(45deg, #f56040 0%, #fd1d1d 25%, #c13584 50%, #833ab4 100%);
+            --white: #ffffff;
+            --grey: #8e8e8e;
+        }
+
+        /* --- 主排版容器 --- */
+        .container {
+            max-width: 935px; /* 模擬 IG 貼文牆的最大寬度 */
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- 網頁頁首 --- */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid #dbdbdb;
+            padding: 15px 0;
+            position: sticky; /* 讓頁首捲動時固定在最上方 */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            background: var(--ig-gradient);
+            -webkit-background-clip: text; /* 讓背景漸層顯示在文字上 */
+            background-clip: text;
+            color: transparent; /* 文字變透明 */
+        }
+
+        /* --- Hero 主視覺區塊 --- */
+        .hero {
+            background-color: var(--white);
+            border: 1px solid #dbdbdb;
+            border-radius: 8px; /* 模擬 IG 的圓角 */
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* 模擬 Live 直播的紅色框框 */
+        .hero::before {
+            content: "LIVE";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--ig-red-pink);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .gradient-text {
+            background: var(--ig-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--grey);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- 功能介紹區塊 (Grid 排版) --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 兩欄排版 */
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 30px;
+            transition: transform 0.2s ease-in-out; /* 滑鼠經過時的縮放動畫 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* 用虛線模擬 IG 的 Story 圓圈風格 */
+        .feature-card::after {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            border: 5px dashed var(--ig-yellow);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .new-badge {
+            background-color: var(--ig-purple);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 模擬 IG 的對話框與愛心 icon */
+        .icon-bubbles::before { content: "💬"; }
+        .icon-heart::before { content: "❤️"; }
+        .icon-fire::before { content: "🔥"; }
+
+        .feature-description {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            background-color: #efefef;
+            color: #555;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* --- 呼叫行動區塊 (CTA) --- */
+        .cta-section {
+            background: var(--ig-gradient);
+            color: var(--white);
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- 核心按鈕樣式 (IG 漸層風格) --- */
+        .form-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--ig-red-pink); /* 文字顏色 */
+            padding: 18px 45px;
+            border-radius: 35px; /* 圓角按鈕 */
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none; /* 移除超連結底線 */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-button:hover {
+            transform: translateY(-3px); /* 向上微調 */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background-color: #f0f0f0;
+        }
+
+        /* --- 頁尾 --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--grey);
+            font-size: 0.9rem;
+        }
+
+        /* --- 手機版響應式設計 --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .hero { padding: 30px; }
+            .features { grid-template-columns: 1fr; } /* 手機版改為單欄 */
+            .feature-card { padding: 20px; }
+            .cta-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="brand-logo">玩藝國際</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="hero">
+            <div class="new-badge">🔥 搶佔市場紅利</div>
+            <h1 class="hero-title">解鎖 IG <span class="gradient-text">直播與 Live 廣告</span><br>引爆你的銷售黑洞</h1>
+            <p class="hero-subtitle">不僅是即時互動，更是直接變現！利用最新 Live 廣告功能，將流量瞬間轉化為訂單，讓你的廣告策略永遠領先一步。</p>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="new-badge">✨ 全新上線</div>
+                <h3 class="feature-title"><span class="icon-bubbles"></span>Instagram 直播</h3>
+                <p class="feature-description">打破品牌與粉絲的距離感！即時互動、問答回答、商品展示，打造極高信任度的「限時購物場景」，點燃粉絲的購物欲。</p>
+                <span class="feature-tag">#實時互動</span> <span class="feature-tag">#限時搶購</span> <span class="feature-tag">#建立信任</span>
+            </div>
+            
+            <div class="feature-card">
+                <div class="new-badge">🔥 強力行銷 Skill</div>
+                <h3 class="feature-title"><span class="icon-fire"></span>投 Live 廣告</h3>
+                <p class="feature-description">別只讓追蹤者看到！將正在進行的直播變為強力廣告素材，觸及更多潛在受眾。在直播最熱絡的瞬間，精準收割新客。</p>
+                <span class="feature-tag">#搶佔先機</span> <span class="feature-tag">#流量收割</span> <span class="feature-tag">#高轉換率</span>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 class="cta-title">準備好領先市場了嗎？</h2>
+            <p class="cta-subtitle">填寫表單，立即預約諮詢！玩藝國際顧問團隊將幫您規劃最完整的「IG 直播廣告實戰策略」。</p>
+            <a href="https://168money.larksuite.com/share/base/form/shruswMXsbYLLdIgfRFog9oFyjd" class="form-button">❤️ 我要搶佔 IG 直播紅利</a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 玩藝國際</p>
+    </footer>
+
+</body>
+</html>
